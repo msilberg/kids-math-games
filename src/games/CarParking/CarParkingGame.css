@@ -1,0 +1,207 @@
+.parking {
+  max-width: 640px;
+  margin: 0 auto;
+  padding: 20px 16px 56px;
+  text-align: center;
+}
+
+.parking__header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 8px;
+}
+
+.parking__back {
+  text-decoration: none;
+  font-weight: 700;
+  color: var(--brand-dark);
+  background: var(--card);
+  padding: 8px 14px;
+  border-radius: 999px;
+  box-shadow: var(--shadow);
+  white-space: nowrap;
+}
+
+.parking__title {
+  flex: 1;
+  font-size: clamp(1.3rem, 4vw, 1.9rem);
+  margin: 0;
+}
+
+/* ---------- Level 1 + 2: the big counter ---------- */
+.counter {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  margin: 12px 0 24px;
+}
+
+.counter__number {
+  font-size: clamp(5rem, 22vw, 9rem);
+  font-weight: 800;
+  line-height: 1;
+  color: var(--brand-dark);
+  text-shadow: 0 4px 0 rgba(37, 99, 235, 0.15);
+  min-width: 3ch;
+}
+
+.counter__buttons {
+  display: flex;
+  gap: 20px;
+}
+
+.counter__btn {
+  width: 84px;
+  height: 84px;
+  border: none;
+  border-radius: 50%;
+  color: #fff;
+  font-size: 3rem;
+  line-height: 1;
+  font-weight: 700;
+  box-shadow: 0 6px 0 rgba(0, 0, 0, 0.18);
+  transition: transform 0.06s ease, box-shadow 0.06s ease, filter 0.12s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.counter__btn:active:not(:disabled) {
+  transform: translateY(4px);
+  box-shadow: 0 2px 0 rgba(0, 0, 0, 0.18);
+}
+
+.counter__btn--plus {
+  background: var(--plus);
+}
+
+.counter__btn--plus:active:not(:disabled) {
+  background: var(--plus-dark);
+}
+
+.counter__btn--minus {
+  background: var(--minus);
+}
+
+.counter__btn--minus:active:not(:disabled) {
+  background: var(--minus-dark);
+}
+
+.counter__btn:disabled {
+  filter: grayscale(0.7) opacity(0.5);
+  cursor: not-allowed;
+  box-shadow: 0 6px 0 rgba(0, 0, 0, 0.1);
+}
+
+.counter__hint {
+  font-size: 1.1rem;
+  color: var(--muted);
+  min-height: 1.4em;
+}
+
+/* ---------- Level 3: the 10x10 parking lot ---------- */
+.lot {
+  position: relative;
+  background: #4b5563;
+  border-radius: 18px;
+  padding: 12px;
+  box-shadow: var(--shadow);
+}
+
+.lot__grid {
+  display: grid;
+  gap: 4px;
+}
+
+.slot {
+  aspect-ratio: 1 / 1;
+  border-radius: 6px;
+  background: #5b6472;
+  border: 2px dashed rgba(255, 255, 255, 0.25);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.slot--filled {
+  background: #eef2f7;
+  border: 2px solid rgba(255, 255, 255, 0.55);
+  animation: park-in 0.18s ease;
+}
+
+.slot__car {
+  font-size: clamp(0.9rem, 3.6vw, 1.7rem);
+  line-height: 1;
+}
+
+@keyframes park-in {
+  from {
+    transform: scale(0.4);
+    opacity: 0;
+  }
+  to {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+/* ---------- Magnifier modal ---------- */
+.magnifier {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  /* Let hover events pass through to the tiles underneath. */
+  pointer-events: none;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  padding: 24px 32px;
+  background: rgba(255, 255, 255, 0.96);
+  border-radius: 20px;
+  box-shadow: 0 12px 36px rgba(0, 0, 0, 0.4);
+  z-index: 5;
+  animation: magnify-in 0.14s ease;
+}
+
+.magnifier__car {
+  /* Exactly 5x the size of a car icon in a parking slot. */
+  font-size: calc(clamp(0.9rem, 3.6vw, 1.7rem) * 5);
+  line-height: 1;
+}
+
+.magnifier__name {
+  font-size: 1.3rem;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+@keyframes magnify-in {
+  from {
+    transform: translate(-50%, -50%) scale(0.85);
+    opacity: 0;
+  }
+  to {
+    transform: translate(-50%, -50%) scale(1);
+    opacity: 1;
+  }
+}
+
+.parking__shuffle {
+  margin-top: 22px;
+  padding: 12px 22px;
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: var(--brand-dark);
+  background: var(--card);
+  border: none;
+  border-radius: 999px;
+  box-shadow: var(--shadow);
+}
+
+.parking__shuffle:active {
+  transform: translateY(2px);
+}
