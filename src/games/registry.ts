@@ -1,6 +1,7 @@
 import type { ComponentType } from 'react'
 import CarParkingGame from './CarParking/CarParkingGame.tsx'
 import ScalesGame from './Scales/ScalesGame.tsx'
+import SonicSteeplechaseGame from './SonicSteeplechase/SonicSteeplechaseGame.tsx'
 
 /** A single math game entry shown on the home page and mounted at its route. */
 export interface Game {
@@ -21,6 +22,13 @@ export interface Game {
  * append an entry here — the home page and routing pick it up automatically.
  */
 export const games: Game[] = [
+  {
+    id: 'sonic-steeplechase',
+    title: 'Sonic’s Steeplechase',
+    description: 'Jump through ancient ruins and count from 1 to 1,000!',
+    icon: '🦔',
+    component: SonicSteeplechaseGame,
+  },
   {
     id: 'car-parking',
     title: 'Car Parking Counter',

@@ -1,0 +1,25 @@
+.steeple { min-height: 100svh; background: #f7f5eb; color: #203f48; padding: 22px clamp(16px, 4vw, 64px) 28px; }
+.steeple__header { max-width: 1280px; margin: auto; display: flex; justify-content: space-between; align-items: center; gap: 12px; font-size: 14px; }
+.steeple__header a { color: #365c61; text-decoration: none; font-weight: 700; }
+.steeple__tag { font-size: 11px; letter-spacing: 2px; color: #78857b; font-weight: 700; }
+.steeple__restart { border: 1px solid #d8ddcc; background: transparent; border-radius: 24px; color: #45605a; padding: 9px 16px; }
+.steeple__intro { text-align: center; margin: 24px 0; }
+.steeple__intro h1 { font-family: Georgia, serif; font-size: clamp(30px, 4vw, 48px); margin: 0 0 8px; letter-spacing: -1.5px; }
+.steeple__intro p { color: #748177; font-size: 15px; margin: 0; }
+.steeple__scene { position: relative; max-width: 1280px; margin: auto; border: 6px solid white; border-radius: 24px; overflow: hidden; box-shadow: 0 12px 40px #274d4420; }
+.steeple__scene canvas { width: 100%; height: clamp(290px, 48svh, 550px); display: block; }
+.steeple__badge { position: absolute; top: 20px; left: 22px; padding: 12px 16px; background: #ffffffe0; border-radius: 14px; font-size: 10px; letter-spacing: 1px; }
+.steeple__badge strong { display: block; font-size: 23px; margin-top: 3px; letter-spacing: 0; }
+.steeple__badge strong span { font-size: 13px; font-weight: 400; color: #829288; }
+.steeple__scene-caption { position: absolute; bottom: 14px; right: 20px; color: #fff9de; font-size: 10px; letter-spacing: 3px; }
+.steeple__controls { text-align: center; margin-top: 18px; }
+.steeple__status { font-weight: 700; min-height: 24px; margin: 0 0 8px; }
+.steeple__controls label { display: block; font-size: 12px; color: #748177; margin-bottom: 8px; }
+.steeple__answer { display: flex; justify-content: center; gap: 10px; }
+.steeple__answer input { width: 170px; min-width: 0; border: 2px solid #b7ccba; border-radius: 15px; background: white; text-align: center; font: 700 38px system-ui; height: 66px; color: #224f4a; outline-offset: 3px; }
+.steeple__answer input:focus { outline: 3px solid #b9dcb7; }
+.steeple__answer button, .steeple__play-again { border: 0; border-radius: 15px; background: #287562; color: white; padding: 14px 28px; font-size: 19px; font-weight: 700; box-shadow: 0 4px 0 #185544; }
+.steeple__answer button span { opacity: .6; padding-left: 18px; }
+.steeple__answer button:disabled { opacity: .5; cursor: default; }
+.steeple__controls form > p { color: #839083; font-size: 11px; margin: 13px 0 0; }
+@media (max-width: 600px) { .steeple { padding: 14px 10px 22px; } .steeple__tag { display: none; } .steeple__intro { margin: 22px 0 18px; } .steeple__intro p { font-size: 12px; } .steeple__badge { top: 12px; left: 12px; padding: 8px 10px; } .steeple__answer input { width: 145px; } }
